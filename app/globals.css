@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #0E0F1A;
+  --paper-dim: #191B2E;
+  --ink: #E8E7EE;
+  --ink-soft: #9E9EBC;
+  --navy: #2A2A6E;
+  --navy-soft: #3C3C8F;
+  --accent: #8B8BE8;
+  --gold: #C9A96A;
+  --gold-soft: #332B1C;
+  --sage: #7C9186;
+  --sage-soft: #232B2C;
+  --line: #2A2C45;
+  --alert: #E0645A;
+  /* always light — text on solid indigo/sage accent fills, both modes */
+  --on-dark: #F2F2FA;
+}
+
+html.light {
+  --paper: #F6F7FB;
+  --paper-dim: #EDEFF7;
+  --ink: #171935;
+  --ink-soft: #5A5E7E;
+  --navy: #2A2A6E;
+  --navy-soft: #22225A;
+  --accent: #4646B0;
+  --gold: #8A6D2A;
+  --gold-soft: #EDE3CB;
+  --sage: #4C6157;
+  --sage-soft: #DAE4DD;
+  --line: #DCDEEC;
+  --alert: #C0392B;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-dim: var(--paper-dim);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-accent: var(--accent);
+  --color-on-dark: var(--on-dark);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-line: var(--line);
+  --color-alert: var(--alert);
+  --font-display: var(--font-gantari), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-gantari), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "IBM Plex Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.folder-tab {
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%);
+}
+
+.redacted-rule {
+  background-image: repeating-linear-gradient(90deg, var(--line) 0, var(--line) 6px, transparent 6px, transparent 11px);
+  height: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
