@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ShieldCheck, ChevronDown, Menu, X } from "lucide-react";
 import { NAV } from "@/lib/site-content";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Magnetic } from "@/components/Magnetic";
 
 export function SiteNav() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -71,12 +72,14 @@ export function SiteNav() {
 
         <div className="flex items-center gap-3">
           <ThemeToggle />
-          <Link
-            href="/login"
-            className="hidden sm:inline-flex rounded-full bg-navy text-on-dark text-sm font-medium px-5 py-2.5 hover:bg-navy-soft transition-colors"
-          >
-            Sign in
-          </Link>
+          <Magnetic className="hidden sm:inline-block">
+            <Link
+              href="/login"
+              className="btn-tactile inline-flex rounded-full bg-navy text-on-dark text-sm font-medium px-5 py-2.5 hover:bg-navy-soft"
+            >
+              Sign in
+            </Link>
+          </Magnetic>
           <button
             className="lg:hidden text-ink"
             onClick={() => setMobileOpen((v) => !v)}

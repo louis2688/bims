@@ -3,6 +3,7 @@ import { Stethoscope, Scale, Lock, FileCheck2, Users, ArrowRight } from "lucide-
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BrainGraph } from "@/components/BrainGraph";
+import { Reveal } from "@/components/Reveal";
 
 export default function Home() {
   return (
@@ -18,19 +19,25 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto max-w-6xl px-6 pt-16 pb-4 min-h-[420px] md:min-h-[500px]">
-          <p className="text-xs font-mono uppercase tracking-[0.18em] text-gold mb-4">
-            Brain Injury Management System
-          </p>
-          <h1 className="font-display text-4xl md:text-6xl leading-[1.05] text-ink max-w-3xl">
-            One case record.
-            <br />
-            Two doors in.
-          </h1>
-          <p className="mt-5 max-w-xl text-ink-soft text-base md:text-lg">
-            BIMS gives patients and their attorneys a single, secure place
-            to track evaluations, exchange records, and follow a case from intake
-            to report — without a fax machine in sight.
-          </p>
+          <Reveal>
+            <p className="text-xs font-mono uppercase tracking-[0.18em] text-gold mb-4">
+              Brain Injury Management System
+            </p>
+          </Reveal>
+          <Reveal delay={80}>
+            <h1 className="font-display text-4xl md:text-6xl leading-[1.05] text-ink max-w-3xl">
+              One case record.
+              <br />
+              Two doors in.
+            </h1>
+          </Reveal>
+          <Reveal delay={160}>
+            <p className="mt-5 max-w-xl text-ink-soft text-base md:text-lg">
+              BIMS gives patients and their attorneys a single, secure place
+              to track evaluations, exchange records, and follow a case from intake
+              to report — without a fax machine in sight.
+            </p>
+          </Reveal>
         </div>
 
         <div className="relative mx-auto max-w-6xl px-6 pb-16 grid gap-5 sm:grid-cols-2 mt-8">
@@ -55,11 +62,11 @@ export default function Home() {
               iconBg: "bg-gold-soft text-gold ring-gold/25",
               cta: "text-gold",
             },
-          ].map(({ icon: Icon, eyebrow, title, body, chips, iconBg, cta }) => (
+          ].map(({ icon: Icon, eyebrow, title, body, chips, iconBg, cta }, i) => (
+            <Reveal key={title} delay={i * 120}>
             <Link
-              key={title}
               href="/login"
-              className="group relative overflow-hidden rounded-3xl border border-line bg-paper/75 backdrop-blur-md p-6 sm:p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+              className="card-lift group relative block overflow-hidden rounded-3xl border border-line bg-paper/75 backdrop-blur-md p-6 sm:p-8 shadow-sm hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
             >
               {/* hover sheen */}
               <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-accent/10 via-transparent to-transparent" />
@@ -83,6 +90,7 @@ export default function Home() {
                 </span>
               </div>
             </Link>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -90,24 +98,30 @@ export default function Home() {
       {/* Connected-record graph — interactive brain graph */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <p className="text-xs font-mono uppercase tracking-[0.18em] text-gold mb-2">One connected record</p>
-          <h3 className="font-display text-3xl text-ink mb-2 max-w-2xl">
-            Every evaluation, document, and party — linked in one graph
-          </h3>
-          <p className="text-sm text-ink-soft max-w-xl mb-8">
-            Hover any node to trace how a patient&apos;s imaging, reports, and legal
-            record connect across BIMS&apos;s services. Move your cursor to nudge the graph.
-          </p>
-          <div className="relative h-[440px] md:h-[520px] rounded-2xl bg-paper-dim overflow-hidden">
-            <BrainGraph />
-          </div>
+          <Reveal>
+            <p className="text-xs font-mono uppercase tracking-[0.18em] text-gold mb-2">One connected record</p>
+            <h3 className="font-display text-3xl text-ink mb-2 max-w-2xl">
+              Every evaluation, document, and party — linked in one graph
+            </h3>
+            <p className="text-sm text-ink-soft max-w-xl mb-8">
+              Hover any node to trace how a patient&apos;s imaging, reports, and legal
+              record connect across BIMS&apos;s services. Move your cursor to nudge the graph.
+            </p>
+          </Reveal>
+          <Reveal delay={120}>
+            <div className="relative h-[440px] md:h-[520px] rounded-2xl bg-paper-dim overflow-hidden">
+              <BrainGraph />
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Features */}
       <section className="mx-auto max-w-6xl px-6 py-16">
-        <p className="text-xs font-mono uppercase tracking-[0.18em] text-gold mb-2">What it handles</p>
-        <h3 className="font-display text-3xl text-ink mb-10">Built around the case file, not a generic inbox</h3>
+        <Reveal>
+          <p className="text-xs font-mono uppercase tracking-[0.18em] text-gold mb-2">What it handles</p>
+          <h3 className="font-display text-3xl text-ink mb-10">Built around the case file, not a generic inbox</h3>
+        </Reveal>
         <div className="grid sm:grid-cols-3 gap-8">
           {[
             {
@@ -125,14 +139,14 @@ export default function Home() {
               title: "Security by default",
               body: "Every session, view, and download is logged. Access follows the same least-privilege model used across BIMS's clinical systems.",
             },
-          ].map(({ icon: Icon, title, body }) => (
-            <div key={title}>
+          ].map(({ icon: Icon, title, body }, i) => (
+            <Reveal key={title} delay={i * 90}>
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy text-on-dark mb-4">
                 <Icon className="h-4 w-4" />
               </span>
               <h4 className="font-medium text-ink mb-1.5">{title}</h4>
               <p className="text-sm text-ink-soft leading-relaxed">{body}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -140,10 +154,10 @@ export default function Home() {
       {/* Security / compliance note */}
       <section className="border-t border-line bg-navy text-on-dark">
         <div className="mx-auto max-w-6xl px-6 py-14 grid md:grid-cols-[1fr_1.4fr] gap-10">
-          <div>
+          <Reveal>
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-gold-soft mb-2">Compliance posture</p>
             <h3 className="font-display text-2xl">Designed for a HIPAA-governed environment</h3>
-          </div>
+          </Reveal>
           <ul className="space-y-3 text-sm text-on-dark/85">
             <li className="flex gap-3">
               <span className="text-gold-soft font-mono shrink-0">01</span>

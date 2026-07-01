@@ -64,7 +64,7 @@ export default function ContactPage() {
           </div>
           <button
             type="button"
-            className="inline-flex items-center gap-2 rounded-full bg-navy text-on-dark text-sm font-medium px-6 py-3 hover:bg-navy-soft transition-colors"
+            className="btn-tactile inline-flex items-center gap-2 rounded-full bg-navy text-on-dark text-sm font-medium px-6 py-3 hover:bg-navy-soft"
           >
             Send message <ArrowRight className="h-4 w-4" />
           </button>

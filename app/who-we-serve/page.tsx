@@ -21,7 +21,7 @@ export default function WhoWeServePage() {
           <Link
             key={slug}
             href={`/who-we-serve/${slug}`}
-            className="group rounded-2xl border border-line bg-paper-dim p-6 hover:border-accent transition-colors"
+            className="card-lift group rounded-2xl border border-line bg-paper-dim p-6 hover:border-accent"
           >
             <div className="flex items-center justify-between">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-navy text-on-dark">

@@ -84,7 +84,7 @@ export default function LoginPage() {
             {error && <p className="text-sm text-alert">{error}</p>}
             <button
               type="submit"
-              className="w-full rounded-lg bg-navy text-on-dark text-sm font-medium py-2.5 hover:bg-navy-soft transition-colors"
+              className="btn-tactile w-full rounded-lg bg-navy text-on-dark text-sm font-medium py-2.5 hover:bg-navy-soft"
             >
               Sign in
             </button>
@@ -99,7 +99,7 @@ export default function LoginPage() {
                 <button
                   key={role}
                   onClick={() => handleDemo(role)}
-                  className="flex flex-col items-center gap-2 rounded-xl border border-line bg-paper-dim py-4 hover:border-accent hover:bg-paper-dim transition-colors"
+                  className="btn-tactile flex flex-col items-center gap-2 rounded-xl border border-line bg-paper-dim py-4 hover:border-accent"
                 >
                   <Icon className="h-4 w-4 text-accent" />
                   <span className="text-xs font-medium text-ink">{label}</span>

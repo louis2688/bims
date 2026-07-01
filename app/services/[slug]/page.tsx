@@ -77,7 +77,7 @@ export default async function ServiceDetailPage({
           </div>
           <Link
             href="/contact"
-            className="block text-center rounded-full bg-navy text-on-dark text-sm font-medium py-3 hover:bg-navy-soft transition-colors"
+            className="btn-tactile block text-center rounded-full bg-navy text-on-dark text-sm font-medium py-3 hover:bg-navy-soft"
           >
             Request this service
           </Link>

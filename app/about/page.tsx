@@ -35,7 +35,7 @@ export default function AboutPage() {
               <Link
                 key={a.slug}
                 href={`/about/${a.slug}`}
-                className="group flex items-center justify-between rounded-2xl border border-line bg-paper-dim px-5 py-4 hover:border-accent transition-colors"
+                className="card-lift group flex items-center justify-between rounded-2xl border border-line bg-paper-dim px-5 py-4 hover:border-accent"
               >
                 <span className="text-sm font-medium text-ink">{a.title}</span>
                 <ArrowUpRight className="h-4 w-4 text-ink-soft group-hover:text-accent transition-colors" />
